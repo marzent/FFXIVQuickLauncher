@@ -21,6 +21,7 @@ namespace XIVLauncher.Common.Dalamud
         private readonly bool noPlugin;
         private readonly bool noThirdPlugin;
         private readonly string troubleshootingData;
+        private readonly string logName;
 
         public enum DalamudInstallState
         {
@@ -30,7 +31,7 @@ namespace XIVLauncher.Common.Dalamud
         }
 
         public DalamudLauncher(IDalamudRunner runner, DalamudUpdater updater, DalamudLoadMethod loadMethod, DirectoryInfo gamePath, DirectoryInfo configDirectory, DirectoryInfo logPath,
-                               ClientLanguage clientLanguage, int injectionDelay, bool fakeLogin, bool noPlugin, bool noThirdPlugin, string troubleshootingData)
+                               ClientLanguage clientLanguage, int injectionDelay, bool fakeLogin, bool noPlugin, bool noThirdPlugin, string troubleshootingData, string logName = "")
         {
             this.runner = runner;
             this.updater = updater;
@@ -44,6 +45,7 @@ namespace XIVLauncher.Common.Dalamud
             this.noPlugin = noPlugin;
             this.noThirdPlugin = noThirdPlugin;
             this.troubleshootingData = troubleshootingData;
+            this.logName = logName;
         }
 
         public const string REMOTE_BASE = "https://kamori.goats.dev/Dalamud/Release/VersionInfo?appId=xom&track=";
@@ -96,6 +98,7 @@ namespace XIVLauncher.Common.Dalamud
                 PluginDirectory = ingamePluginPath,
                 ConfigurationPath = GetConfigPath(this.configDirectory),
                 LoggingPath = this.logPath.FullName,
+                LoggingName = this.logName,
                 AssetDirectory = this.updater.AssetDirectory.FullName,
                 GameVersion = Repository.Ffxiv.GetVer(gamePath),
                 WorkingDirectory = this.updater.Runner.Directory?.FullName,

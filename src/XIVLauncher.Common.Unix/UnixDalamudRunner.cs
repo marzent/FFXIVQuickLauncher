@@ -57,6 +57,9 @@ public class UnixDalamudRunner : IDalamudRunner
             DalamudInjectorArgs.TsPackB64(Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(startInfo.TroubleshootingPackData))),
         };
 
+        if (!string.IsNullOrWhiteSpace(startInfo.LoggingName))
+            launchArguments.Add(DalamudInjectorArgs.LoggingName(startInfo.LoggingName));
+
         if (loadMethod == DalamudLoadMethod.ACLonly)
             launchArguments.Add(DalamudInjectorArgs.WITHOUT_DALAMUD);
 
