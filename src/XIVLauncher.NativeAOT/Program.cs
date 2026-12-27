@@ -323,12 +323,12 @@ public class Program
     }
 
     [UnmanagedCallersOnly(EntryPoint = "startGame")]
-    public static nint StartGame(nint loginResultJson, bool dalamudOk)
+    public static nint StartGame(nint loginResultJson, bool dalamudOk, nint logName)
     {
         try
         {
             var loginResult = JsonSerializer.Deserialize(Marshal.PtrToStringUTF8(loginResultJson)!, ProgramJsonContext.Default.LoginResult);
-            var process = LaunchServices.StartGameAndAddon(loginResult!, dalamudOk);
+            var process = LaunchServices.StartGameAndAddon(loginResult!, dalamudOk, Marshal.PtrToStringUTF8(logName) ?? string.Empty);
             var ret = new DalamudConsoleOutput
             {
                 Handle = (long)process.Handle,

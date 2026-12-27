@@ -210,7 +210,7 @@ public static class LaunchServices
         }
     }
 
-    public static Process StartGameAndAddon(LoginResult loginResult, bool dalamudOk)
+    public static Process StartGameAndAddon(LoginResult loginResult, bool dalamudOk, string logName)
     {
         IDalamudRunner dalamudRunner = Environment.OSVersion.Platform switch
         {
@@ -221,7 +221,7 @@ public static class LaunchServices
 
         var dalamudLauncher = new DalamudLauncher(dalamudRunner, Program.DalamudUpdater, Program.Config!.DalamudLoadMethod.GetValueOrDefault(DalamudLoadMethod.DllInject),
             Program.Config.GamePath, Program.Storage!.Root, Program.Storage!.GetFolder("logs"), Program.Config.ClientLanguage ?? ClientLanguage.English, Program.Config.DalamudLoadDelay, false, false, 
-            false, Troubleshooting.GetTroubleshootingJson());
+            false, Troubleshooting.GetTroubleshootingJson(), logName);
 
         IGameRunner runner;
 

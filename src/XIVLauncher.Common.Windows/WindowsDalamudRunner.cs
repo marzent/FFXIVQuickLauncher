@@ -57,6 +57,9 @@ public class WindowsDalamudRunner : IDalamudRunner
         if (inheritableCurrentProcess != null)
             launchArguments.Add(DalamudInjectorArgs.HandleOwner((long)inheritableCurrentProcess.Handle));
 
+        if (!string.IsNullOrWhiteSpace(dalamudStartInfo.LoggingName))
+            launchArguments.Add(DalamudInjectorArgs.LoggingName(dalamudStartInfo.LoggingName));
+
         if (loadMethod == DalamudLoadMethod.ACLonly)
             launchArguments.Add(DalamudInjectorArgs.WITHOUT_DALAMUD);
 
